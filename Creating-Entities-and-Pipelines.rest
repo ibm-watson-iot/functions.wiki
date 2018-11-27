@@ -1,5 +1,0 @@
-Developer Guide for IBM IoT Platform Analytics 
-======================================================
-
-.. automodule:: scripts.intro_pipelines
-   :members:
