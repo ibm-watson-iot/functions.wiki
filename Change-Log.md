@@ -4,11 +4,15 @@
 
 Create new entity types using:
 
-> entity = metadata.EntityType()
+```python
+entity = metadata.EntityType()
+```
 
 Model additional input tables for entities
 
-> entity.add_slowly_changing_dimension('operator',String(50))
+```python
+entity.add_slowly_changing_dimension('operator',String(50))
+```
 
 ### 2. Local Pipelines
 
@@ -24,7 +28,10 @@ df = pl.execute(to_csv= True,start_ts=None, register=True)
 
 ### 3. Exporting local pipelines to the server
 
-> pl.export()
+
+```python
+pl.export()
+```
 
 
 For a walkthrough of entity types and local pipelines see:
@@ -39,7 +46,10 @@ When functions are run in a pipeline (server or local), the pipeline set the ent
 
 The entity type object also provides access to a Database object that contains a database connection and other credentials. To get access to the database object use the convenience method get_db():
 
-> db = self.get_db()
+
+```python
+db = self.get_db()
+```
 
 By using the Database object provided by the pipeline there is no need to incur the cost of establishing additional database connections during function execution.
 
@@ -51,7 +61,9 @@ Not all data items in a pipeline need to be executed on the same schedule.
 
 Tag function outputs as 'DIMENSION's to build aggregate tables
 
-> self.itemTags['output_items'] = ['DIMENSION']
+```python
+self.itemTags['output_items'] = ['DIMENSION']
+```
 
 For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/blob/master/iotfunctions/preprocessor.py).LookupCompany 
 
