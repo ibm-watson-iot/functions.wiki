@@ -2,10 +2,20 @@
 
 ### 1. Modeling Entity Types
 
-You can create new entity types using metadata.EntityType.
+Create new entity types using:
 
+> entity = metadata.EntityType()
+
+Model additional input tables for entities
+
+> entity.add_slowly_changing_dimension('operator',String(50))
+
+### 2. Local Pipelines
+
+Use local pipelines to test and register functions.
+
+For a walkthrough of entity types and local pipelines see:
 [example script](https://github.com/ibm-watson-iot/functions/blob/master/scripts/sample_entity_and_test_pipeline.py)
-
 
 ### 2. Getting access to Entity Type or Database Metadata in functions
 
