@@ -20,7 +20,9 @@ entity.add_slowly_changing_dimension('operator',String(50))
 # add a maintenance activity table that will be used to 
 # keep track durations of scheduled and unscheduled maintenance activities
 # and keep tabs on 'materials cost'
-entity.add_activity_table('widget_maintenance_activity',['PM','UM'],Column('materials_cost',Float()))
+entity.add_activity_table('widget_maintenance_activity',
+                           ['PM','UM'],
+                           Column('materials_cost',Float()))
 ```
 
 Using a non default timestamp or schema
