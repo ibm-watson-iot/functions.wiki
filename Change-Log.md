@@ -15,9 +15,12 @@ Model additional input tables for entities
 Use local pipelines to test and register functions.
 
 Example:
-> pl = entity.get_calc_pipeline()
-> pl.add_stage(EntityDataGenerator('temp'))
-> df = pl.execute(to_csv= True,start_ts=None, register=True)
+
+```python
+pl = entity.get_calc_pipeline()
+pl.add_stage(EntityDataGenerator('temp'))
+df = pl.execute(to_csv= True,start_ts=None, register=True)
+```
 
 ### 3. Exporting local pipelines to the server
 
