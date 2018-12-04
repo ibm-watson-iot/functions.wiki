@@ -99,7 +99,9 @@ For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/b
 db.unregister_functions(['Function1','Function2'])
 ```
 
+### 9. Installing iotfunctions
 
+iotfunctions is pre-installed onto the server. There is no need to install via pip_main in your catalog's setup.py.
 
 
 
