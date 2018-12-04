@@ -35,6 +35,11 @@ Not all data items in a pipeline need to be executed on the same schedule.
 
 ### 5. Function registration changes
 
-Registering function outputs as custom dimension grains
+Tag function outputs as 'DIMENSION's to build aggregate tables
+
+> self.itemTags['output_items'] = ['DIMENSION']
+
+
+For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/blob/master/iotfunctions/preprocessor.py).LookupCompany 
 
 
