@@ -35,7 +35,7 @@ pl.export()
 
 
 For a walkthrough of entity types and local pipelines see:
-[example script](https://github.com/ibm-watson-iot/functions/blob/master/scripts/sample_entity_and_test_pipeline.py)
+[entity and local pipeline sample script](https://github.com/ibm-watson-iot/functions/blob/master/scripts/sample_entity_and_test_pipeline.py)
 
 
 ### 4. Getting access to Entity Type or Database Metadata in functions
