@@ -22,7 +22,7 @@ Using a non default timestamp or schema
 ```python
 parms = {
    'schema' : '<my_db_schema>',
-   '_timestamp' : '<my_timestamp_col>'  #do not use 'timestamp' as a column name as it is a reserved word
+   '_timestamp' : '<my_timestamp_col>' 
 }
 entity = EntityType('my_entity',db,**parms)
 ```
