@@ -6,13 +6,25 @@ Create new entity types using:
 
 ```python
 from iotfunctions.metadata import EntityType
-entity = EntityType()
+from iotfunctions.db import Database
+# if environment variables are set for credentials
+db = Database(credentials=None,tenant_id='<your tenant id>')
+entity = EntityType('my_entity',db)
 ```
 
 Model additional input tables for entities
 
 ```python
 entity.add_slowly_changing_dimension('operator',String(50))
+```
+
+Using a non default timestamp or schema
+```python
+parms = {
+   'schema' : '<my_db_schema>',
+   '_timestamp' : '<my_timestamp_col>'  #do not use 'timestamp' as a column name as it is a reserved word
+}
+entity = EntityType('my_entity',db,**parms)
 ```
 
 ### 2. Local Pipelines
