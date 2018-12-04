@@ -93,5 +93,13 @@ self.itemTags['output_items'] = ['DIMENSION']
 For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/blob/master/iotfunctions/preprocessor.py).LookupCompany 
 
 
+### 8. Unregister functions from the catalog
+
+```python
+db.unregister_functions(['Function1','Function2'])
+```
+
+
+
 
 
