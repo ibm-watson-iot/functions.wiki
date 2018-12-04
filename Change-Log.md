@@ -14,14 +14,25 @@ Model additional input tables for entities
 
 Use local pipelines to test and register functions.
 
+Example:
+> pl = entity.get_calc_pipeline()
+> pl.add_stage(EntityDataGenerator('temp'))
+> df = pl.execute(to_csv= True,start_ts=None, register=True)
+
+### 3. Exporting local pipelines to the server
+
+> pl.export()
+
+
 For a walkthrough of entity types and local pipelines see:
 [example script](https://github.com/ibm-watson-iot/functions/blob/master/scripts/sample_entity_and_test_pipeline.py)
 
-### 2. Getting access to Entity Type or Database Metadata in functions
+
+### 4. Getting access to Entity Type or Database Metadata in functions
 
 When functions are run in a pipeline (server or local), the pipeline set the entity type for each function using an instance variable named _entity_type. This variable will contain an EntityType object. This object will give you access a complete set of metadata about the Entity Type including tenant_id, _timestamp (name of the timestamp column). When running on the server, this metadata will be initialized by the engine. When running locally, you will need to define it as per the sample script above.
 
-### 3. Getting access to Database metadata
+### 5. Getting access to Database metadata
 
 The entity type object also provides access to a Database object that contains a database connection and other credentials. To get access to the database object use the convenience method get_db():
 
@@ -29,17 +40,18 @@ The entity type object also provides access to a Database object that contains a
 
 By using the Database object provided by the pipeline there is no need to incur the cost of establishing additional database connections during function execution.
 
-### 4. Scheduling execution
+### 6. Scheduling execution
 
 Not all data items in a pipeline need to be executed on the same schedule.
 
-### 5. Function registration changes
+### 7. Function registration changes
 
 Tag function outputs as 'DIMENSION's to build aggregate tables
 
 > self.itemTags['output_items'] = ['DIMENSION']
 
-
 For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/blob/master/iotfunctions/preprocessor.py).LookupCompany 
+
+
 
 
