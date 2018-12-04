@@ -15,6 +15,6 @@ When functions are run in a pipeline (server or local), the pipeline set the ent
 
 The entity type object also provides access to a Database object that contains a database connection and other credentials. To get access to the database object use the convenience method get_db():
 
->>> db = self.get_db()
+> db = self.get_db()
 
 By using the Database object provided by the pipeline there is no need to incur the cost of establishing additional database connections during function execution.
