@@ -28,3 +28,13 @@ The entity type object also provides access to a Database object that contains a
 > db = self.get_db()
 
 By using the Database object provided by the pipeline there is no need to incur the cost of establishing additional database connections during function execution.
+
+### 4. Scheduling execution
+
+Not all data items in a pipeline need to be executed on the same schedule.
+
+### 5. Function registration changes
+
+Registering function outputs as custom dimension grains
+
+
