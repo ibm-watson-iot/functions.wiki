@@ -5,7 +5,8 @@
 Create new entity types using:
 
 ```python
-entity = metadata.EntityType()
+from iotfunctions.metadata import EntityType
+entity = EntityType()
 ```
 
 Model additional input tables for entities
