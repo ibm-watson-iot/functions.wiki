@@ -34,6 +34,11 @@ parms = {
 entity = EntityType('my_entity',db,**parms)
 ```
 
+Automatically generate sample data
+```python
+entity.generate_data(days = 10, drop_existing = True)
+```
+
 ### 2. Local Pipelines
 
 Use local pipelines to test and register functions.
