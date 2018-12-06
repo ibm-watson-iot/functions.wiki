@@ -78,11 +78,7 @@ db = self.get_db()
 
 By using the Database object provided by the pipeline there is no need to incur the cost of establishing additional database connections during function execution.
 
-### 6. Scheduling execution
-
-Not all data items in a pipeline need to be executed on the same schedule.
-
-### 7. Function registration changes
+### 6. Function registration changes
 
 Tag function outputs as 'DIMENSION's to build aggregate tables
 
@@ -93,13 +89,13 @@ self.itemTags['output_items'] = ['DIMENSION']
 For an example, see [preprocessor](https://github.com/ibm-watson-iot/functions/blob/master/iotfunctions/preprocessor.py).LookupCompany 
 
 
-### 8. Unregister functions from the catalog
+### 7. Unregister functions from the catalog
 
 ```python
 db.unregister_functions(['Function1','Function2'])
 ```
 
-### 9. Installing iotfunctions
+### 8. Installing iotfunctions
 
 iotfunctions is pre-installed onto the server. There is no need to install via pip_main in your catalog's setup.py.
 
