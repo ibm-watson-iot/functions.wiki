@@ -53,11 +53,13 @@ df = pl.execute(to_csv= True,start_ts=None, register=True)
 
 ### 3. Exporting local pipelines to the server
 
+After assembling a local pipeline for testing you can deliver it to AS by publishing it.
 
 ```python
-pl.export()
+pl.publish()
 ```
 
+Note: Publish works best when publishing to a new entity type with no calculated items. You will receive a 409 error if items published clash with items already present on the entity type.
 
 For a walkthrough of entity types and local pipelines see:
 [entity and local pipeline sample script](https://github.com/ibm-watson-iot/functions/blob/master/scripts/sample_entity_and_test_pipeline.py)
@@ -70,7 +72,6 @@ When functions are run in a pipeline (server or local), the pipeline set the ent
 ### 5. Getting access to Database metadata
 
 The entity type object also provides access to a Database object that contains a database connection and other credentials. To get access to the database object use the convenience method get_db():
-
 
 ```python
 db = self.get_db()
