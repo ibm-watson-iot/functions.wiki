@@ -17,7 +17,7 @@ class IoTAlertExpression(BaseEvent):
         self.inputs = ['input_items', 'expression']
         self.constants = ['expression']
         self.outputs = ['alert_name']
-        self.tags = ['EVENT']
+
         
     def execute(self, df):
         df = df.copy()
