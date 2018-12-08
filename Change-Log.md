@@ -1,4 +1,53 @@
-#####  New in 1.08 (3 Dec 2018)
+#### New in 1.0 (8 Dec 2018)
+
+As the author of a custom function you can add trace information in your execute() method that will be reported when your function fails. See example:
+
+```Python
+
+class IoTAlertExpression(BaseEvent):
+    '''
+    Create alerts that are triggered when data values reach a particular range.
+    '''
+    def __init__(self, input_items, expression , alert_name):
+        self.input_items = input_items
+        self.expression = expression
+        self.alert_name = alert_name
+        super().__init__()
+        # registration metadata
+        self.inputs = ['input_items', 'expression']
+        self.constants = ['expression']
+        self.outputs = ['alert_name']
+        self.tags = ['EVENT']
+        
+    def execute(self, df):
+        df = df.copy()
+        if '${' in self.expression:
+            expr = re.sub(r"\$\{(\w+)\}", r"df['\1']", self.expression)
+            msg = 'expression converted to %s' %expr
+        else:
+            expr = self.expression
+            msg = 'expression was not in the form "${item}" so it will evaluated asis (%s)' %expr
+        self.trace_append(msg)
+        df[self.alert_name] = np.where(eval(expr), True, np.nan)
+        return df
+
+```
+ 
+This function executes an expression. There is no validation of this string expression in the UI, so a syntax error, invalid reference to a data item or data type error could result in failure. As a best practice we recommend that you introduce custom functions rather than rely on functions like this, but if there is a need to do something like this, you can provide feedback in your code as above using:
+
+```Python
+self.trace_append('<the message that you would like appended whatever exists in the trace>')
+```
+At any point if you want to clear the trace and start fresh, use
+
+```Python
+self.trace_replace('<the message that that you would like to see instead of whatever is in the trace>')
+```
+
+These methods are defined in BaseFunction. To use this technique on legacy functions that are not derived from BaseFunction you can add a _trace instance variable. The contents of this variable will be reported in the event of an error.
+
+
+####  New in 1.08 (3 Dec 2018)
 
 ### 1. Modeling Entity Types
 
