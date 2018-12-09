@@ -32,7 +32,7 @@ class IoTAlertExpression(BaseEvent):
         return df
 
 ```
-To test the trace, I used the wrong column name in the expression: 'co2**' instead of 'co2'
+To test the trace, I used the wrong column name in anexpression: 'co2**' instead of 'co2'
 
 ```
 KeyError: '\'co2**\'
