@@ -34,7 +34,9 @@ class IoTAlertExpression(BaseEvent):
 ```
 
 ```
-KeyError: '\'co2**\' |  Completed stage IoTPackageInfo -> Completed stage ForecastFermentation -> pipeline failed during execution of stage IoTAlertExpression. expression was not in the form "${item}" so it will evaluated asis (df["co2**"]>-222) 
+KeyError: '\'co2**\'
+Completed stage IoTPackageInfo -> Completed stage ForecastFermentation -> pipeline failed during execution of stage IoTAlertExpression.
+expression was not in the form "${item}" so it will evaluated asis (df["co2**"]>-222) 
 Dataframe at start of IoTAlertExpression:  | df count: 728  | df index: id,obs_timestamp 
 deviceid : 73001 
 ncompany_code : JDI 
