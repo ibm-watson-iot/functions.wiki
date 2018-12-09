@@ -32,6 +32,27 @@ class IoTAlertExpression(BaseEvent):
         return df
 
 ```
+
+```
+KeyError: '\'co2**\' |  Completed stage IoTPackageInfo -> Completed stage ForecastFermentation -> pipeline failed during execution of stage IoTAlertExpression. expression was not in the form "${item}" so it will evaluated asis (df["co2**"]>-222) 
+Dataframe at start of IoTAlertExpression:  | df count: 728  | df index: id,obs_timestamp 
+deviceid : 73001 
+ncompany_code : JDI 
+co2 : -0.48930157557849796 
+ph : -2.356167019872004 
+temperature : 1.2924017570257476 
+humidity : 0.5249237599612201 
+entitydatagenerator : True 
+_timestamp : 2018-12-09 04:07:27.351009 
+npackage_url : git+https://github.com/ibm-watson-iot/functions.git@ 
+nmodule : iotfunctions.bif 
+nversion : 1.1 
+ndelta_days : -0.1699923513631976 
+n2_dose : -0.034151879573493235 
+o2_dose : -0.05440538757276484 
+temp_change : -0.23274311694669808
+The function failed to execute '
+```
  
 This function executes an expression. There is no validation of this string expression in the UI, so a syntax error, invalid reference to a data item or data type error could result in failure. As a best practice we recommend that you introduce custom functions rather than rely on functions like this, but if there is a need to do something like this, you can provide feedback in your code as above using:
 
