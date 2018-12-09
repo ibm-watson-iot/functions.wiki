@@ -1,4 +1,4 @@
-#### New in 1.0 (8 Dec 2018)
+#### New in 1.1 (8 Dec 2018)
 
 As the author of a custom function you can add trace information in your execute() method that will be reported when your function fails. See example:
 
