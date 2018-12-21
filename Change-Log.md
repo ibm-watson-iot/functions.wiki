@@ -1,3 +1,48 @@
+### new in 1.12 (21 Dec 2018)
+
+#### Creating sample entity
+
+You can create a default sample entity called 'as_sample_entity':
+
+```Python
+import json
+from iotfunctions.metadata import make_sample_entity
+from iotfunctions.db import Database
+with open('credentials.json', encoding='utf-8') as F:
+    credentials = json.loads(F.read())
+
+db = Database(credentials=credentials)
+entity = make_sample_entity(db=db, schema = None)
+```
+
+If you want different columns or a different name:
+
+``` Python
+
+db = Database(credentials=credentials)
+entity = make_sample_entity(db=db, schema = None)
+numeric_columns = ['fill_time','temp','humidity','wait_time','size_sd']
+table_name = 'as_sample_cereal'
+entity = make_sample_entity(db=db, schema = db_schema,
+                            float_cols = numeric_columns,
+                            name = table_name,
+                            register = True)
+
+```
+
+##### More convenient test pipeline with exec_pipeline()
+
+Rather than generating a test pipeline for an entity then adding stages to the pipeline and executing, you can do it all in one step.
+
+``` Python
+
+fn1 = CustomFunction1()
+fn2 = CustomFunction2()
+fnN = CustomFunctionN()
+df = entity.exec_pipeline(fn1,f2...fnN)
+
+```
+
 #### New in 1.11 (20 Dec 2018)
 
 ##### Load dataframes using Database objects
