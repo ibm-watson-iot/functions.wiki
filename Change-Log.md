@@ -2,7 +2,7 @@
 
 ##### Load dataframes using Database objects
 
-There a new series of "read_" methods on Database objects. These allow you to quickly build dataframes from tables. Here is an example:
+There a new series of "read_" methods on Database objects. These allow you to quickly build dataframes from tables. Here is an example showing how to use a pandas aggregate dict to build a sql group by:
 
 ```Python
 agg_dict = {
