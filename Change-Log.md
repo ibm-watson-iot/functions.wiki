@@ -1,3 +1,43 @@
+#### New in 1.11 (20 Dec 2018)
+
+##### Load dataframes using Database objects
+
+There a new series of "read_" methods on Database objects. These allows you to quickly build dataframes from tables. Here is an example:
+
+```Python
+agg_dict = {
+       'temp': ['mean','std'],
+       'grade' : ['mean','std'],
+       'throttle' : ['mean','std']
+    }
+df = db.read_agg(table_name='sample', schema = None, agg_dict = agg_dict, groupby = ['deviceid'])
+``` 
+##### Alternative Db2 schema
+
+iotfunctions now supports accessing tables in the non-default schema.
+
+```Python
+
+db = Database(credentials = credentials)
+entity = EntityType(entity_name,db,
+                          Column('company_code',String(50)),
+                          Column('temp',Float()),
+                          Column('grade',Float()),
+                          Column('throttle',Float()),
+                          **{
+                            '_timestamp' : 'evt_timestamp',
+                            '_db_schema' : 'DASH555'
+                             })
+```
+
+##### HMAC Credentials for COS
+
+iotfunctions has switched from IAM credentials to HMAC credentials for COS. Refer to the [notebook](https://dataplatform.cloud.ibm.com/analytics/notebooks/v2/e7e6776d-cd1b-454e-a057-4b2d41e8fabc/view?access_token=6df9235f45080086f811287142c8cfa39ace0d2f6baf835444541bb6cf32fb6e) for and example of how to used them. The IAM credentials still work when using util.loadCos etc, but all of the base classes and sample functions now use Database.cos_load, Database.cos_save etc. After this change ibm_boto3 is no longer a mandatory prereq.
+
+##### Restructuring
+
+Previously all function classes were located in the *preprocessor* module. They are being gradually reorganized into base classes (base module), samples (still in the preprocessor module) and "built in functions" (bif module). The "built in functions" module contains highly resuable functions that can be registered and used asis.The base module contains abstract classes that you can inherit from and the preprocessor module contains samples that you can adapt and learn from.
+
 #### New in 1.1 (8 Dec 2018)
 
 As the author of a custom function you can add trace information in your execute() method that will be reported when your function fails. See example:
