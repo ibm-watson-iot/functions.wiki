@@ -19,8 +19,6 @@ If you want different columns or a different name:
 
 ``` Python
 
-db = Database(credentials=credentials)
-entity = make_sample_entity(db=db, schema = None)
 numeric_columns = ['fill_time','temp','humidity','wait_time','size_sd']
 table_name = 'as_sample_cereal'
 entity = make_sample_entity(db=db, schema = db_schema,
