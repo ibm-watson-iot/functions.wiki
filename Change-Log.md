@@ -32,7 +32,7 @@ entity = EntityType(entity_name,db,
 
 ##### HMAC Credentials for COS
 
-iotfunctions has switched from IAM credentials to HMAC credentials for COS. Refer to the [notebook](https://dataplatform.cloud.ibm.com/analytics/notebooks/v2/e7e6776d-cd1b-454e-a057-4b2d41e8fabc/view?access_token=6df9235f45080086f811287142c8cfa39ace0d2f6baf835444541bb6cf32fb6e) for and example of how to used them. The IAM credentials still work when using util.loadCos etc, but all of the base classes and sample functions now use Database.cos_load, Database.cos_save etc. After this change ibm_boto3 is no longer a mandatory prereq.
+iotfunctions has switched from IAM credentials to HMAC credentials for COS. Refer to the [notebook](https://dataplatform.cloud.ibm.com/analytics/notebooks/v2/e7e6776d-cd1b-454e-a057-4b2d41e8fabc/view?access_token=6df9235f45080086f811287142c8cfa39ace0d2f6baf835444541bb6cf32fb6e) for an example of how to used them. The IAM credentials still work when using util.loadCos etc, but all of the base classes and sample functions now use Database.cos_load, Database.cos_save etc. After this change ibm_boto3 is no longer a mandatory prereq.
 
 ##### Restructuring
 
