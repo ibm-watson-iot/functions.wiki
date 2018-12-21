@@ -1,6 +1,6 @@
-### new in 1.12 (21 Dec 2018)
+#### new in 1.12 (21 Dec 2018)
 
-#### Creating sample entity
+##### Creating sample entity
 
 You can create a default sample entity called 'as_sample_entity':
 
