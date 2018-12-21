@@ -45,7 +45,7 @@ df = entity.exec_pipeline(fn1,f2...fnN)
 
 #### New in 1.11 (20 Dec 2018)
 
-##### Load dataframes using Database objects
+##### Read dataframes using Database
 
 There a new series of "read_" methods on Database objects. These allow you to quickly build dataframes from tables. Here is an example showing how to use a pandas aggregate dict to build a sql group by:
 
