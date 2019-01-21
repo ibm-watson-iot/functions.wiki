@@ -52,6 +52,14 @@ To make a function available for registration in this way you must implement the
 
 ``` 
 
+The following UI controls are currently supported:
+1) UISingleItem: Choose a single AS data item as a function input
+2) UIMultiItem: Choose multiple AS data items as a function input
+3) UISingle: Capture a single constant value as a function input
+4) UIFunctionOutSingle: Name a data items returned as a function output
+5) UIFunctionOutMulti: Name an array of data items returned as a function ouput
+
+
 
 #### new in 1.1.2 (21 Dec 2018)
 
