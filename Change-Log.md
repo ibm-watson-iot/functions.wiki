@@ -52,6 +52,8 @@ To make a function available for registration in this way you must implement the
 
 ``` 
 
+This is the preferred way to register a function into the catalog. Backward compatibility will be maintained but new features will be exclusively available for this one.
+
 The following UI controls are currently supported:
 1) UISingleItem: Choose a single AS data item as a function input
 2) UIMultiItem: Choose multiple AS data items as a function input
