@@ -1,4 +1,62 @@
-#### new in 1.12 (21 Dec 2018)
+#### new in 1.1.3 (21 Jan 2019)
+
+##### Registering functions without testing them first
+
+Prior to version 1.1.3, the only way to register a function was to create a test instance of the function and register the test instance directly or as part of a test pipeline execution. You can now specify all the metadata needed for registration as part of the function definition so that you can register without instantiating.
+
+The bif module contains a number of useful functions. You can register all functions in the bif module as follows:
+
+```Python
+
+import iotfunctions.bif as bif
+db = Database(credentials = credentials, tenant_id=credentials['tennant_id'])
+db.register_module(bif)
+
+```
+
+You can also register specific functions. In the example below, we register a functions that filters data on status. 
+
+```Python
+
+from iotfunctions.preprocessor import StatusFilter
+db.register_functions(
+                       [StatusFilter]
+                    )
+
+```
+
+To make a function available for registration in this way you must implement the build_ui() class method. The build_ui() class method has no arguments. It returns a tuple containing a list of function inputs and list of function outputs. Functions inputs and outputs are objects that are instances of a class derived from ui.BaseUIControl. The objects describe how you want the inputs and outputs of your function to be represented in the UI. Here is an example:
+
+
+```Python
+    @classmethod
+    def build_ui(cls):
+        #define arguments that behave as function inputs
+        inputs = []
+        inputs['input_item'] = UISingleItem(name = 'input_item',
+                                              datatype=None,
+                                              description = 'Item to alert on'
+                                              ).to_metadata()
+        inputs['upper_threshold'] = UISingle(name = 'upper_threshold',
+                                              datatype=float,
+                                              description = 'Alert when item value is higher than this value'
+                                              ).to_metadata()  
+        #define arguments that behave as function outputs
+        outputs = 
+        outputs['alert_name'] = UIFunctionOutSingle(name = 'alert_name',
+                                                     datatype=bool,
+                                                     description='Output of alert function'
+                                                     ).to_metadata()
+    
+        return (inputs,outputs)  
+
+``` 
+
+
+```Python
+
+
+#### new in 1.1.2 (21 Dec 2018)
 
 ##### Creating sample entity
 
