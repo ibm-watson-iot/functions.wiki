@@ -53,9 +53,6 @@ To make a function available for registration in this way you must implement the
 ``` 
 
 
-```Python
-
-
 #### new in 1.1.2 (21 Dec 2018)
 
 ##### Creating sample entity
