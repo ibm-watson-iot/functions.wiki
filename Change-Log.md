@@ -1,3 +1,27 @@
+#### new in 1.2 (9 Apr 2019)
+
+##### Registering constants 
+
+Constants are parameters that can be managed in the Analytic Service UI and used within expressions and custom functions.
+
+Constants are defined by identifying the UI control that will manager them.
+Constants may either be scalars or arrays. Single valued (scalars) will be
+managed using single line edit, which is derived from the UISingle class.
+
+```Python
+db = Database(credentials = credentials, tenant_id=credentials['tennant_id'])
+gamma = UISingle(name='gamma',
+                 description= 'Sample single valued parameter',
+                 datatype=float)
+zeta = UIMulti(name='zeta',
+                 description= 'Sample multi-valued array',
+                 values = ['A','B','C'],
+                 datatype = str
+            )
+db.register_constants([gamma,zeta])
+
+```
+
 #### new in 1.1.3 (21 Jan 2019)
 
 ##### Registering functions without testing them first
