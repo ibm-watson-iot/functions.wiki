@@ -6,7 +6,10 @@ Constants are parameters that can be managed in the Analytic Service UI and used
 
 Constants are defined by identifying the UI control that will manager them.
 Constants may either be scalars or arrays. Single valued (scalars) will be
-managed using single line edit, which is derived from the UISingle class.
+managed using single line edit, which is derived from the UISingle class. 
+Arrays are managed using a multi-select control
+
+The example below registers two constants. Scalar numeric *gamma* and multi-valued string *zeta*.
 
 ```Python
 db = Database(credentials = credentials, tenant_id=credentials['tennant_id'])
