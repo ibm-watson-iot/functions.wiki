@@ -1,3 +1,38 @@
+#### new in 2.0.1 (May 22 2019)
+
+There have been a large number of changes in the latest version. For the moment we are maintaining two active branches of iotfunctions (master and production). We are selectively migrating tenants to the production branch. To use any of new code referenced below, install the _**production**_ branch.
+
+
+```
+
+pip install git+https://github.com/ibm-watson-iot/functions.git@production --upgrade
+
+```
+
+##### Credentials
+
+The structure of the credentials dictionary has changed and there is no need for you to creating it manually. You can grab the entire credentials dictionary from the usage tab in the UI and use it directly. The old structure is still supported, but will be deprecated in the future.
+
+##### Scripts replace notebook
+
+In the past we provided a single notebook that demonstrated how to use iotfunctions to create simple functions, custom functions and test pipelines. This notebook got unwieldy and was difficult to keep up to date. We have replaced the notebook with a set of [scripts](https://github.com/ibm-watson-iot/functions/tree/production/scripts). 
+
+##### Building custom functions
+
+The overall process for creating a repository, developing, testing and registering custom functions is described here: [Making Custom Functions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/making_custom_functions.py)
+
+##### Testing Functions locally
+
+You can test most functions locally without having to first create an entity type and attach the function to the entity type. See [local test of function](https://github.com/ibm-watson-iot/functions/blob/production/scripts/local_test_of_function.py)
+
+If you are developing a number of your own functions and would like to test them in bulk, see [testing samples](https://github.com/ibm-watson-iot/functions/blob/production/scripts/test_samples.py) for an example.
+
+##### PythonFunction
+
+When using the new PythonFunction built in function, you can paste python code directly in the UI or reference a function stored in COS. PythonFunction replaces the old IoTCosFunction. See [sample cos function](https://github.com/ibm-watson-iot/functions/blob/production/scripts/sample_cos_function.py)
+
+
+
 #### new in 1.2 (9 Apr 2019)
 
 ##### Registering constants 
