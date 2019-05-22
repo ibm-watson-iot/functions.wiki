@@ -11,7 +11,7 @@ pip install git+https://github.com/ibm-watson-iot/functions.git@production --upg
 
 ##### Credentials
 
-The structure of the credentials dictionary has changed and there is no need for you to creating it manually. You can grab the entire credentials dictionary from the usage tab in the UI and use it directly. The old structure is still supported, but will be deprecated in the future.
+The structure of the credentials dictionary has changed and there is no need for you to construct it manually. You can grab the entire credentials dictionary from the usage tab in the UI and use it directly. The old structure is still supported, but will be deprecated in the future.
 
 ##### Scripts replace notebook
 
@@ -26,6 +26,8 @@ The overall process for creating a repository, developing, testing and registeri
 You can test most functions locally without having to first create an entity type and attach the function to the entity type. See [local test of function](https://github.com/ibm-watson-iot/functions/blob/production/scripts/local_test_of_function.py)
 
 If you are developing a number of your own functions and would like to test them in bulk, see [testing samples](https://github.com/ibm-watson-iot/functions/blob/production/scripts/test_samples.py) for an example.
+
+To test functions that interact more closely with an entity type, you may still need to connect them to the entity type. See [sample entity and test pipeline](https://github.com/ibm-watson-iot/functions/blob/production/scripts/sample_entity_and_test_pipeline.py)
 
 ##### PythonFunction
 
