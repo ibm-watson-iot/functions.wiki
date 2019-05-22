@@ -29,11 +29,11 @@ If you are developing a number of your own functions and would like to test them
 
 To test functions that interact more closely with an entity type, you may still need to connect them to the entity type. See [sample entity and test pipeline](https://github.com/ibm-watson-iot/functions/blob/production/scripts/sample_entity_and_test_pipeline.py)
 
-##### PythonFunction
+##### PythonFunction & PythonExpression
 
 When using the new PythonFunction built in function, you can paste python code directly in the UI or reference a function stored in COS. PythonFunction replaces the old IoTCosFunction. See [sample cos function](https://github.com/ibm-watson-iot/functions/blob/production/scripts/sample_cos_function.py)
 
-
+There are two scripts aimed at people who are new to Python and AS that introduce you to python [expressions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_expressions.py) and [functions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_simple_functions.py)
 
 #### new in 1.2 (9 Apr 2019)
 
