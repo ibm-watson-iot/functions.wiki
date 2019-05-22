@@ -33,7 +33,11 @@ To test functions that interact more closely with an entity type, you may still 
 
 When using the new PythonFunction built in function, you can paste python code directly in the UI or reference a function stored in COS. PythonFunction replaces the old IoTCosFunction. See [sample cos function](https://github.com/ibm-watson-iot/functions/blob/production/scripts/sample_cos_function.py)
 
-There are two scripts aimed at people who are new to Python and AS that introduce you to python [expressions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_expressions.py) and [functions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_simple_functions.py)
+There are two scripts aimed at people who are new to Python and AS. They introduce you to python [expressions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_expressions.py) and [functions](https://github.com/ibm-watson-iot/functions/blob/production/scripts/offline_sample_simple_functions.py). These scripts have minimal dependencies and do not require the install of iotfunctions.
+
+##### Sample Entity Types and Built In Functions
+
+You can now build new entity types inside the AS UI. The samples are that are included with AS were built using the [iotfunctions.entity](https://github.com/ibm-watson-iot/functions/blob/production/iotfunctions/entity.py) module. These samples are a great way to understand how to put together predefined entity types containing input data items, functions and aggregates and constants. These samples will introduce you to a number of [built in functions](https://github.com/ibm-watson-iot/functions/blob/production/iotfunctions/bif.py). These built in functions are pre-registered and available for you in AS UI. You have access to the source code for these functions so you can use them as references when building your own functions.
 
 #### new in 1.2 (9 Apr 2019)
 
