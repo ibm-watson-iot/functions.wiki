@@ -65,7 +65,7 @@ zeta = UIMulti(name='zeta',
 db.register_constants([gamma,zeta])
 
 ```
-
+--------------------------------------------------------------------------------------------------------------
 #### new in 1.1.3 (21 Jan 2019)
 
 ##### Registering functions without testing them first
